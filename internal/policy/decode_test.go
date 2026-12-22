@@ -34,6 +34,15 @@ func TestLoadFileBoundaries(t *testing.T) {
 	}
 	t.Run("TestLoadBoundary", testLoadBoundary)
 	t.Run("TestLoadRepresentativeInput", testLoadRepresentativeInput)
+	t.Run("unknownKeys", func(t *testing.T) {
+		if got := unknownKeys(nil); got != "" {
+			t.Fatalf("no undecoded keys: got %q, want an empty string", got)
+		}
+		got := unknownKeys([]toml.Key{{"zeta"}, {"accounts", "colour"}})
+		if want := "accounts.colour, zeta"; got != want {
+			t.Fatalf("two undecoded keys: got %q, want %q", got, want)
+		}
+	})
 }
 
 func TestParseDetailBoundaries(t *testing.T) {
