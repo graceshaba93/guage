@@ -9,7 +9,7 @@ import (
 // Load's boundary is an empty reader: there is nothing to decode, and a policy
 // that declares nothing must be refused rather than read as an empty success.
 // The size limit is the other edge, one byte either side of MaxConfigBytes.
-func TestLoadBoundary(t *testing.T) {
+func testLoadBoundary(t *testing.T) {
 	t.Parallel()
 
 	cfg, err := Load(strings.NewReader(""))
@@ -29,7 +29,7 @@ func TestLoadBoundary(t *testing.T) {
 
 // A representative policy loads, and the same text with one key replaced by an
 // unknown one does not.
-func TestLoadRepresentativeInput(t *testing.T) {
+func testLoadRepresentativeInput(t *testing.T) {
 	t.Parallel()
 
 	cfg, err := Load(strings.NewReader(validPolicy()))

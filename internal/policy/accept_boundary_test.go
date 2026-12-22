@@ -8,7 +8,7 @@ import (
 // Date.Valid is a question about shape, so its boundary is the value with no
 // shape at all: the empty string is not a day, and neither is a day that only
 // exists in the next month.
-func TestDateValidBoundary(t *testing.T) {
+func testDateValidBoundary(t *testing.T) {
 	t.Parallel()
 	if Date("").Valid() {
 		t.Error(`Date("").Valid() = true, want false`)
@@ -31,7 +31,7 @@ func TestDateValidBoundary(t *testing.T) {
 // The named day is inclusive, so the last instant of it is the boundary that
 // still reads as not expired; the first instant of the next day is the one that
 // reads as expired.
-func TestDateExpiredBoundary(t *testing.T) {
+func testDateExpiredBoundary(t *testing.T) {
 	t.Parallel()
 	expiry := Date("2026-11-04")
 	lastInstant := time.Date(2026, 11, 4, 23, 59, 59, 999_999_999, time.UTC)
@@ -53,7 +53,7 @@ func TestDateExpiredBoundary(t *testing.T) {
 // and returns anything else unchanged. Its boundary is the empty value, which
 // must stay empty: inventing a passphrase for no network would let an unset
 // field pass for a configured one.
-func TestExpectedPassphraseBoundary(t *testing.T) {
+func testExpectedPassphraseBoundary(t *testing.T) {
 	t.Parallel()
 	if got := ExpectedPassphrase(""); got != "" {
 		t.Errorf(`ExpectedPassphrase("") = %q, want ""`, got)

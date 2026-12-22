@@ -32,6 +32,8 @@ func TestLoadFileBoundaries(t *testing.T) {
 	if cfg, err := LoadFile(path); cfg != nil || !errors.Is(err, ErrSyntax) {
 		t.Fatalf("malformed file: got config %v, error %v", cfg != nil, err)
 	}
+	t.Run("TestLoadBoundary", testLoadBoundary)
+	t.Run("TestLoadRepresentativeInput", testLoadRepresentativeInput)
 }
 
 func TestParseDetailBoundaries(t *testing.T) {
